@@ -55,6 +55,13 @@ namespace BookTracker
             int totalPages = library.Sum(b => b.Pages);
             double avgRating = library.Average(b => b.Rating);
             Console.WriteLine($"\nЗагалом прочитано: {library.Count} книг ({totalPages} стор.). Середня оцінка: {avgRating:F2}/10.");
+
+            Console.WriteLine("\n=== Робота з файловою системою та JSON ===");
+            LibraryStorage storage = new LibraryStorage("books_data.json");
+            storage.Save(library);
+
+            List<Book> loadedBooks = storage.Load();
+            Console.WriteLine($"Перевірка цілісності: перша завантажена книга — \"{loadedBooks.FirstOrDefault()?.Title}\".");
         }
     }
 }
